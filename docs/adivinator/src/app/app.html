@@ -1,4 +1,19 @@
+<div class="layout-principal">
+  <!-- Título de la aplicación web -->
+  <header class="cabecera">
+    <h1>🎯 Adivinator</h1>
+    <p>Adivina el número</p>
+  </header>
 
-<router-outlet />
+  <!-- Zona central para alojar los componentes -->
+  <main class="zona-juego">
+    <router-outlet />
+    <app-configuracion></app-configuracion>
+  </main>
 
-<app-configuracion/>
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <p>&copy; 2026 Adivinator - DWEC05 TE1 - Mikel Granada</p>
+  </footer>
+
+</div>

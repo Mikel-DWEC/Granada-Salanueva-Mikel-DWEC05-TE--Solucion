@@ -1,0 +1,53 @@
+/* Contenedor general que ocupa al menos el 100% de la altura de la pantalla */
+.layout-principal {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f0f2f5; /* Fondo gris muy suave para resaltar las tarjetas blancas */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Estilos de la cabecera */
+.cabecera {
+  background-color: #1e293b; /* Azul oscuro elegante */
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.cabecera p {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Zona central flexible: coloca los componentes uno al lado del otro */
+.zona-juego {
+  flex: 1; /* Empuja el footer hacia el fondo de la pantalla */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap; /* Si la pantalla es estrecha, los apila automáticamente */
+  gap: 30px;
+  padding: 30px 20px;
+}
+
+/* Estilos del pie de página */
+.pie-pagina {
+  background-color: #1e293b;
+  color: #94a3b8;
+  text-align: center;
+  padding: 14px;
+  font-size: 0.85rem;
+}
+
+.pie-pagina p {
+  margin: 0;
+}

@@ -1,38 +1,111 @@
-.configuracion {
-  /* Aumentamos el ancho para que quepa el mensaje de error a la derecha */
-  max-width: 600px;
-  margin: 40px auto;
+/* Contenedor con Grid de 2 columnas fijas e iguales para que nada salte al aparecer el juego */
+.contenedor-principal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(380px, 560px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  padding: 20px;
+}
+
+/* El <form> ocupa la primera columna y permite que su tarjeta interior se estire al 100% */
+.contenedor-principal > form {
+  display: flex;
+}
+
+/* Estilo compartido para ambas tarjetas blancas con el mismo ancho y alto */
+.configuracion,
+.juego {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
   padding: 30px;
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 18px;
 }
 
-/* Cada fila de etiqueta + input */
-.configuracion div {
+/* Cada fila de etiqueta + input en ambos bloques */
+.configuracion div,
+.juego div {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
 }
 
+/* Mensaje de bienvenida destacado en la tarjeta del juego */
+.juego .saludo {
+  justify-content: center;
+  background-color: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.juego .saludo p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+/* Fila de Intentos Restantes con estilo tipo contador */
+.juego .intentos-restantes {
+  background-color: #eff6ff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+}
+
+.juego .intentos-restantes label {
+  color: #1e40af;
+}
+
+.juego .intentos-restantes p {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #007bff;
+  background-color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
 /* Las etiquetas a la izquierda */
 .configuracion label {
   width: 90px;
   font-weight: bold;
-  text-transform: capitalize; /* Pone la primera letra en mayúscula */
+  text-transform: capitalize;
   color: #333;
 }
 
+.juego label {
+  font-weight: bold;
+  color: #333;
+  white-space: nowrap;
+}
+
 /* Las cajas de texto a la derecha */
-.configuracion input {
-  flex: 1; /* Ocupa el resto del espacio disponible */
+.configuracion input,
+.juego input {
+  flex: 1;
   padding: 8px 12px;
   border: 1px solid #ccc;
   border-radius: 6px;
+}
+
+/* Estilo visual cuando los inputs quedan bloqueados */
+.configuracion input:disabled,
+.juego input:disabled {
+  background-color: #e9ecef;
+  color: #6c757d;
+  cursor: not-allowed;
 }
 
 /* Espacio reservado a la derecha para el tick verde o el error en rojo */
@@ -41,34 +114,67 @@
   font-size: 0.85rem;
 }
 
-/* El contenedor del último div (el del botón) */
-.configuracion div:last-child {
+/* Centrar botones (uno al lado del otro) y el mensaje final debajo */
+.configuracion div:last-child,
+.juego .botones-juego,
+.juego div:last-child {
   justify-content: center;
-  margin-top: 10px;
+  margin-top: 5px;
 }
 
-/* El botón centrado, redondeado y con relieve 3D */
-.configuracion button {
-  padding: 10px 28px;
+/* Estilo para el texto de las pistas (Te pasaste, Caliente, Frío, Has Ganado) */
+.juego div:last-child p {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  min-height: 28px;
+  text-align: center;
+}
+
+/* Botones redondeados con relieve 3D */
+.configuracion button,
+.juego button {
+  padding: 10px 24px;
   border: none;
   border-radius: 25px;
   background-color: #007bff;
   color: white;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 5px 0 #0056b3; /* Crea el grosor inferior del botón */
+  box-shadow: 0 5px 0 #0056b3;
   transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
 }
 
-/* Efecto de hundimiento al pulsar (solo si NO está deshabilitado) */
-.configuracion button:active:not(:disabled) {
-  transform: translateY(4px); /* Baja el botón 4 píxeles */
-  box-shadow: 0 1px 0 #0056b3; /* Reduce la sombra para simular que toca el fondo */
+/* Diferenciar visualmente los botones secundarios (Limpiar formulario y Jugar otra vez) */
+.configuracion div:last-child button:last-child:not(:disabled),
+.juego .botones-juego button:last-child:not(:disabled) {
+  background-color: #475569;
+  box-shadow: 0 5px 0 #334155;
 }
 
-/* Estilo para cuando el botón esté desactivado */
-.configuracion button:disabled {
+/* Efecto de hundimiento al pulsar */
+.configuracion button:active:not(:disabled),
+.juego button:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #0056b3;
+}
+
+.configuracion div:last-child button:last-child:active:not(:disabled),
+.juego .botones-juego button:last-child:active:not(:disabled) {
+  box-shadow: 0 1px 0 #334155;
+}
+
+/* Estilo para cuando los botones estén desactivados */
+.configuracion button:disabled,
+.juego button:disabled {
   background-color: #cccccc;
-  box-shadow: 0 5px 0 #999999; /* Sombra gris acorde al estado desactivado */
+  box-shadow: 0 5px 0 #999999;
   cursor: not-allowed;
+}
+
+/* Adaptación a pantallas estrechas (móvil o tablet) */
+@media (max-width: 850px) {
+  .contenedor-principal {
+    grid-template-columns: minmax(320px, 560px);
+  }
 }
