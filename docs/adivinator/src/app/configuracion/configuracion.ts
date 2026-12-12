@@ -122,7 +122,7 @@ export class ConfiguracionComponent {
     this.numeroIntroducido = null;
 
     if(this.datosConfiguracion.intentos === 0 && this.puedeContinuar) {
-      this.mensajeJuego = "Has agotado todos los intentos";
+      this.mensajeJuego = "Has agotado todos los intentos.";
       this.colorMensaje = "black";
       this.puedeContinuar = false;
     } 

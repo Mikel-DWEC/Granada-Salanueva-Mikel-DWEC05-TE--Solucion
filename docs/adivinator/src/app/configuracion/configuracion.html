@@ -45,6 +45,7 @@
         </div>
         <div>
             <p [style.color]="this.colorMensaje">{{this.mensajeJuego}}</p>
+            <p *ngIf="!this.puedeContinuar">El número era: {{this.numeroSecreto}}</p>
         </div>
     </div>
 </div>
